@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Workout App 🎀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Quicksand:wght@600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="p-4 sm:p-8">
+
+    <div id="app-screen" class="cute-card flex-col space-y-6">
+        <!-- Header at the top -->
+        <header class="flex flex-col sm:flex-row justify-between items-center gap-4 w-full">
+            <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                本日のワークアウト 🌸
+            </h1>
+            <div id="course-selector" class="flex gap-2 p-1 bg-gray-100 rounded-full">
+                <button data-course="exercise" class="course-btn bg-white shadow-sm text-emerald-500">運動</button>
+                <button data-course="voice" class="course-btn text-gray-500">ボイトレ</button>
+                <button data-course="face" class="course-btn text-gray-500">顔トレ</button>
+            </div>
+        </header>
+
+        <!-- Main content with larger YouTube player -->
+        <main class="w-full space-y-6">
+            <div id="player-container" class="w-full aspect-video rounded-3xl overflow-hidden shadow-2xl bg-gray-50 ring-8 ring-gray-50">
+                <div id="player" class="w-full h-full"></div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex justify-between items-end">
+                    <p id="status" class="text-lg font-bold text-emerald-500">準備はいいですか？ ✨</p>
+                    <p id="progress-text" class="text-sm font-bold text-gray-400">0/0 完了</p>
+                </div>
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar bg-emerald-400" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div id="streak-card" class="bg-orange-50 px-6 py-2 rounded-full flex items-center gap-2 border border-orange-100">
+                    <span class="text-xl">🔥</span>
+                    <span id="streak-text" class="font-bold text-orange-500">0日連続達成中！</span>
+                </div>
+            </div>
+
+            <div id="calendar-section" class="pt-4 border-t border-gray-100">
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <button id="prev-month" class="btn-cute w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-400 hover:bg-emerald-50">←</button>
+                    <h3 id="calendar-title" class="font-bold text-gray-700">2024年 3月</h3>
+                    <button id="next-month" class="btn-cute w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-400 hover:bg-emerald-50">→</button>
+                </div>
+
+                <div class="grid grid-cols-7 text-center text-xs font-bold text-gray-300 mb-2">
+                    <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+                </div>
+                <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+                    <!-- Calendar cells will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
